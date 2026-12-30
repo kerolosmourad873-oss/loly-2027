@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سنة جديدة سعيدة 2027 | إلى لولي 🤍</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Amiri & Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#080c18',
+            plum: '#221026',
+            gold: '#f5c97a',
+            'gold-light': '#ffe8b8',
+            rosegold: '#e8a598',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            amiri: ['Amiri', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 20% 20%, #1c1028 0%, #080c18 55%, #120b1a 100%);
+      color: #fdf6ec;
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* شاشة الافتتاح الخفيفة (Happy New Year + نجوم + ألعاب نارية) */
+    #intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 45%, #24112c 0%, #080c18 70%);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #intro-splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #intro-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .glass-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(34, 16, 38, 0.48));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 201, 122, 0.24);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35), inset 0 0 20px rgba(245, 201, 122, 0.04);
+    }
+
+    .gold-text {
+      background: linear-gradient(120deg, #f5c97a 0%, #ffe8b8 45%, #e8a598 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glow-badge {
+      box-shadow: 0 0 25px rgba(245, 201, 122, 0.35), 0 0 60px rgba(232, 165, 152, 0.2);
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(245, 201, 122, 0.35), 0 0 45px rgba(232, 165, 152, 0.15); }
+      50% { box-shadow: 0 0 38px rgba(245, 201, 122, 0.6), 0 0 75px rgba(232, 165, 152, 0.35); }
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5c97a 0%, #e8a598 100%);
+      color: #080c18;
+      transition: all 0.3s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(245, 201, 122, 0.45);
+    }
+
+    /* Interactive Envelope */
+    .envelope-container {
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      clip-path: polygon(0 0, 100% 0, 50% 64%);
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .letter-content {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.9s ease, opacity 0.8s ease 0.2s, transform 0.8s ease 0.15s;
+      transform: translateY(20px);
+    }
+
+    .envelope-open .letter-content {
+      max-height: 950px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Flip Cards */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+      height: 230px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner,
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Floating Wish Animation */
+    .floating-wish {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      animation: floatToStars 4.2s ease-in forwards;
+      text-shadow: 0 0 18px rgba(245, 201, 122, 0.8);
+    }
+
+    @keyframes floatToStars {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      50% { opacity: 0.95; transform: translate(-50%, -220px) scale(1.08); }
+      100% { opacity: 0; transform: translate(-50%, -540px) scale(0.5); }
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-gold/30 selection:text-gold-light">
+
+  <!-- Intro Splash Screen -->
+  <div id="intro-splash">
+    <canvas id="intro-canvas"></canvas>
+    <div class="relative z-10 flex flex-col items-center gap-4">
+      <div class="text-rosegold text-2xl">✦ ✦ ✦</div>
+      <h1 class="font-amiri text-5xl sm:text-7xl font-bold gold-text drop-shadow-lg">Happy New Year</h1>
+      <p class="text-gold-light/85 font-amiri text-2xl sm:text-3xl">2027 • Loly</p>
+      <button
+        id="skip-intro-btn"
+        type="button"
+        class="mt-4 px-6 py-2 rounded-full border border-gold/50 text-gold-light bg-midnight/65 hover:bg-plum/80 text-sm cursor-pointer transition-all"
+      >
+        تخطي ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Background Canvas for Stars, Sparkles & Interactive Fireworks -->
+  <canvas id="sky-canvas"></canvas>
+
+  <!-- Ambient Glow Orbs -->
+  <div class="fixed top-[-120px] right-[-100px] w-80 h-80 rounded-full bg-plum/60 blur-3xl pointer-events-none z-0"></div>
+  <div class="fixed bottom-[-120px] left-[-100px] w-96 h-96 rounded-full bg-rosegold/15 blur-3xl pointer-events-none z-0"></div>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+
+    <!-- 1. HERO & LIVE COUNTDOWN -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center py-12">
+      <div class="glow-badge inline-flex items-center gap-2 px-6 py-2 rounded-full border border-gold/50 bg-midnight/60 backdrop-blur-md mb-6">
+        <span class="text-rosegold text-lg">✦</span>
+        <span class="font-amiri text-2xl sm:text-3xl font-bold gold-text tracking-widest">2027</span>
+        <span class="text-rosegold text-lg">✦</span>
+      </div>
+
+      <h1 class="font-amiri text-4xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-4 drop-shadow-lg">
+        <span class="gold-text">كل سنة وإنتي أجمل حاجة في حياتي</span>
+      </h1>
+
+      <p class="text-base sm:text-xl text-gold-light/85 max-w-2xl leading-relaxed mb-10 font-light">
+        سنة بتعدي وسنة جديدة بتبدأ... وأنا كل أمنيتي إنك تفضلي معايا، منورة دنيتي، وأول حاجة بشوفها في كل صباح جديد 🤍
+      </p>
+
+      <!-- Live Countdown Timer -->
+      <div id="countdown-wrapper" class="w-full max-w-2xl mb-10">
+        <p class="text-xs sm:text-sm text-rosegold/90 tracking-wide mb-4 font-medium">العد التنازلي لبداية سنتنا الجديدة 2027</p>
+        <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-4">
+          <div class="glass-card rounded-2xl p-3 sm:p-5">
+            <div id="days" class="font-amiri text-3xl sm:text-5xl font-bold gold-text">00</div>
+            <div class="text-xs sm:text-sm text-gold-light/70 mt-1">يوم</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3 sm:p-5">
+            <div id="hours" class="font-amiri text-3xl sm:text-5xl font-bold gold-text">00</div>
+            <div class="text-xs sm:text-sm text-gold-light/70 mt-1">ساعة</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3 sm:p-5">
+            <div id="minutes" class="font-amiri text-3xl sm:text-5xl font-bold gold-text">00</div>
+            <div class="text-xs sm:text-sm text-gold-light/70 mt-1">دقيقة</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3 sm:p-5">
+            <div id="seconds" class="font-amiri text-3xl sm:text-5xl font-bold gold-text">00</div>
+            <div class="text-xs sm:text-sm text-gold-light/70 mt-1">ثانية</div>
+          </div>
+        </div>
+        <div id="new-year-message" class="hidden glass-card rounded-3xl p-6 sm:p-8 border-gold/50">
+          <h2 class="font-amiri text-3xl sm:text-5xl font-bold gold-text">سنة سعيدة علينا يا حبيبتي! 🤍</h2>
+          <p class="text-gold-light/85 mt-3 text-base sm:text-lg">أهلاً بـ 2027 وإحنا سوا... كل سنة وإنتي قلبي.</p>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a href="#love-letter" class="btn-gold px-7 py-3.5 rounded-full font-bold text-sm sm:text-base shadow-lg">
+          افتحي رسالتك 💌
+        </a>
+        <a href="#memories" class="px-7 py-3.5 rounded-full font-bold text-sm sm:text-base border border-gold/50 text-gold-light bg-plum/50 hover:bg-plum/80 backdrop-blur-md transition-all">
+          كروت ذكرياتنا ✨
+        </a>
+        <button id="fireworks-btn" type="button" class="px-7 py-3.5 rounded-full font-bold text-sm sm:text-base border border-rosegold/50 text-rosegold bg-midnight/60 hover:bg-plum/70 backdrop-blur-md transition-all cursor-pointer">
+          ألعاب نارية 🎆
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE LOVE LETTER ENVELOPE -->
+    <section id="love-letter" class="py-16 sm:py-24">
+      <div class="text-center mb-10">
+        <span class="text-rosegold text-sm tracking-widest">✦ رسالة من قلبي ✦</span>
+        <h2 class="font-amiri text-3xl sm:text-5xl font-bold gold-text mt-2">جواب السنة الجديدة</h2>
+        <p class="text-gold-light/70 text-sm sm:text-base mt-2">اضغطي على الظرف عشان تقرئي الرسالة</p>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <div id="envelope" class="envelope-container glass-card rounded-3xl overflow-hidden border border-gold/35 shadow-2xl">
+          <div class="relative bg-gradient-to-b from-plum/90 to-midnight/90 px-6 py-8 text-center">
+            <div class="envelope-flap absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-gold/25 to-transparent pointer-events-none"></div>
+
+            <div class="relative z-10 inline-flex flex-col items-center gap-3">
+              <div class="w-16 h-16 rounded-full bg-gradient-to-br from-rosegold to-amber-700 border-2 border-gold/70 shadow-[0_0_25px_rgba(232,165,152,0.45)] flex items-center justify-center text-2xl transition-transform duration-300 hover:scale-110">
+                🤍
+              </div>
+              <span id="envelope-hint" class="text-sm text-gold-light/90 font-medium">اضغطي لفتح الرسالة ✨</span>
+            </div>
+          </div>
+
+          <div class="letter-content px-6 sm:px-10 pb-10 pt-2 bg-gradient-to-b from-midnight/80 to-plum/50">
+            <div class="border-t border-gold/20 pt-8 text-right space-y-5 font-amiri text-xl sm:text-2xl leading-loose text-gold-light/95">
+              <p class="text-rosegold font-bold">حبيبتي،</p>
+              <p>
+                وإحنا بنودّع السنة اللي فاتت وبنستقبل <span class="text-gold font-bold">2027</span>، حبيت أقولك شكراً على وجودك في حياتي، وعلى كل ضحكة حلوة، وكل لحظة هادية خلت الأيام أجمل بكتير.
+              </p>
+              <p>
+                إنتي مش بس حبيبتي، إنتي الأمان، والراحة، وأجمل صدفة حصلتلي في الدنيا.
+              </p>
+              <p>
+                يا رب سنتنا الجديدة تكون كلها خير، وفرحة، ونجاح ليكي، وتحققي فيها كل اللي بتحلمي بيه... وأنا هفضل دايماً جنبك، بحبك وبشجعك في كل خطوة.
+              </p>
+              <p class="pt-4 text-left gold-text font-bold">
+                كل سنة وإنتي حياتي كلها ❤️
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMORY CARDS SECTION -->
+    <section id="memories" class="py-16 sm:py-24">
+      <div class="text-center mb-12">
+        <span class="text-rosegold text-sm tracking-widest">✦ حاجات بحبها فيكي ✦</span>
+        <h2 class="font-amiri text-3xl sm:text-5xl font-bold gold-text mt-2">كروت ذكرياتنا</h2>
+        <p class="text-gold-light/70 text-sm sm:text-base mt-2">اضغطي أو وقّفي الماوس على كل كارت</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-20">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center">
+              <div class="text-4xl mb-3">🌙</div>
+              <h3 class="font-amiri text-2xl font-bold gold-text">أجمل لحظة في السنة</h3>
+              <span class="text-xs text-rosegold/80 mt-3">اقلبي الكارت</span>
+            </div>
+            <div class="flip-card-back glass-card flex flex-col items-center justify-center p-6 text-center bg-plum/85 border-gold/50">
+              <p class="font-amiri text-lg sm:text-xl leading-relaxed text-gold-light">
+                (اكتبي هنا أو عدّليها بأجمل ذكرى ليكم سوا في 2026... اللحظة اللي مستحيل تتنسي.)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center">
+              <div class="text-4xl mb-3">💛</div>
+              <h3 class="font-amiri text-2xl font-bold gold-text">أكتر حاجة بتضحكني</h3>
+              <span class="text-xs text-rosegold/80 mt-3">اقلبي الكارت</span>
+            </div>
+            <div class="flip-card-back glass-card flex flex-col items-center justify-center p-6 text-center bg-plum/85 border-gold/50">
+              <p class="font-amiri text-lg sm:text-xl leading-relaxed text-gold-light">
+                (ضحكتك، هزارك العفوي، وكلامك اللي بيهوّن عليا أي تعب في ثانية.)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center">
+              <div class="text-4xl mb-3">✨</div>
+              <h3 class="font-amiri text-2xl font-bold gold-text">أمنيتي ليكي في 2027</h3>
+              <span class="text-xs text-rosegold/80 mt-3">اقلبي الكارت</span>
+            </div>
+            <div class="flip-card-back glass-card flex flex-col items-center justify-center p-6 text-center bg-plum/85 border-gold/50">
+              <p class="font-amiri text-lg sm:text-xl leading-relaxed text-gold-light">
+                تفضلي دايماً بخير وراحة بال، وتحققي كل أحلامك... ونفضل سوا طول العمر.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. WISH TO THE STARS -->
+      <div class="glass-card rounded-3xl p-6 sm:p-10 max-w-2xl mx-auto text-center border-gold/35">
+        <span class="text-rosegold text-sm tracking-widest">✦ نجمة 2027 ✦</span>
+        <h2 class="font-amiri text-3xl sm:text-4xl font-bold gold-text mt-2 mb-3">ابعتي أمنيتك للسماء</h2>
+        <p class="text-gold-light/75 text-sm sm:text-base mb-6">اكتبي أمنيتك للسنة الجديدة وسيبيها تطير وسط النجوم</p>
+
+        <form id="wish-form" class="space-y-4">
+          <textarea
+            id="wish-input"
+            rows="3"
+            placeholder="اكتبي أمنيتك هنا..."
+            class="w-full rounded-2xl bg-midnight/70 border border-gold/30 focus:border-gold focus:ring-2 focus:ring-gold/25 outline-none p-4 text-gold-light placeholder-gold-light/40 text-right resize-none transition-all"
+          ></textarea>
+          <button
+            type="submit"
+            class="btn-gold w-full sm:w-auto px-8 py-3 rounded-full font-bold text-base shadow-lg cursor-pointer"
+          >
+            ابعتي الأمنية للنجوم ✨
+          </button>
+        </form>
+
+        <p id="wish-feedback" class="hidden text-rosegold font-medium mt-4 text-sm sm:text-base">
+          أمنيتك وصلت للنجوم... وإن شاء الله تتحقق في 2027 ✨
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-10 pb-6 text-center border-t border-gold/15">
+      <p class="font-amiri text-xl sm:text-2xl gold-text">مع كل الحب 🤍 | سنة جديدة سعيدة 2027</p>
+    </footer>
+  </main>
+
+  <script>
+    // ==========================================
+    // 0. Intro Splash (4.5s + Skip)
+    // ==========================================
+    const introSplash = document.getElementById('intro-splash');
+    const skipIntroBtn = document.getElementById('skip-intro-btn');
+    const introCanvas = document.getElementById('intro-canvas');
+    const introCtx = introCanvas.getContext('2d');
+
+    function hideIntro() {
+      if (!introSplash || introSplash.classList.contains('hide')) return;
+      introSplash.classList.add('hide');
+      setTimeout(() => introSplash.remove(), 850);
+    }
+
+    skipIntroBtn.addEventListener('click', hideIntro);
+    setTimeout(hideIntro, 4500);
+
+    const introStars = Array.from({ length: 80 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.8 + 0.5,
+      phase: Math.random() * Math.PI * 2,
+    }));
+
+    const introSparks = [];
+    function spawnIntroBurst() {
+      const w = introCanvas.width = window.innerWidth;
+      const h = introCanvas.height = window.innerHeight;
+      const cx = w * (0.2 + Math.random() * 0.6);
+      const cy = h * (0.18 + Math.random() * 0.35);
+      const palette = ['#f5c97a', '#ffe8b8', '#e8a598', '#ffffff'];
+      for (let i = 0; i < 36; i++) {
+        const a = (Math.PI * 2 * i) / 36;
+        const spd = Math.random() * 3.5 + 1.2;
+        introSparks.push({
+          x: cx, y: cy,
+          vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+          life: 1, color: palette[i % palette.length],
+        });
+      }
+    }
+    spawnIntroBurst();
+    const introBurstTimer = setInterval(spawnIntroBurst, 950);
+
+    function animateIntro() {
+      if (!document.body.contains(introSplash)) {
+        clearInterval(introBurstTimer);
+        return;
+      }
+      const w = introCanvas.width = window.innerWidth;
+      const h = introCanvas.height = window.innerHeight;
+      introCtx.clearRect(0, 0, w, h);
+
+      for (const s of introStars) {
+        const alpha = 0.35 + 0.55 * Math.sin(Date.now() * 0.003 + s.phase);
+        introCtx.beginPath();
+        introCtx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        introCtx.fillStyle = `rgba(255, 240, 210, ${alpha})`;
+        introCtx.fill();
+      }
+
+      for (let i = introSparks.length - 1; i >= 0; i--) {
+        const p = introSparks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.life -= 0.018;
+        if (p.life <= 0) { introSparks.splice(i, 1); continue; }
+        introCtx.globalAlpha = p.life;
+        introCtx.beginPath();
+        introCtx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        introCtx.fillStyle = p.color;
+        introCtx.fill();
+      }
+      introCtx.globalAlpha = 1;
+      requestAnimationFrame(animateIntro);
+    }
+    animateIntro();
+
+    // ==========================================
+    // 1. Live Countdown to January 1, 2027
+    // ==========================================
+    const targetDate = new Date('2027-01-01T00:00:00').getTime();
+
+    function updateCountdown() {
+      const distance = targetDate - Date.now();
+      const grid = document.getElementById('countdown-grid');
+      const message = document.getElementById('new-year-message');
+
+      if (distance <= 0) {
+        grid.classList.add('hidden');
+        message.classList.remove('hidden');
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ==========================================
+    // 2. Interactive Envelope Toggle
+    // ==========================================
+    const envelope = document.getElementById('envelope');
+    const envelopeHint = document.getElementById('envelope-hint');
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('envelope-open');
+      if (envelope.classList.contains('envelope-open')) {
+        envelopeHint.textContent = 'بحبك دايماً وأبداً 🤍 (اضغطي للإغلاق)';
+        launchFireworkBurst(window.innerWidth * 0.5, window.innerHeight * 0.35);
+      } else {
+        envelopeHint.textContent = 'اضغطي لفتح الرسالة ✨';
+      }
+    });
+
+    // ==========================================
+    // 3. Wish Floating Animation
+    // ==========================================
+    const wishForm = document.getElementById('wish-form');
+    const wishInput = document.getElementById('wish-input');
+    const wishFeedback = document.getElementById('wish-feedback');
+
+    wishForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = wishInput.value.trim();
+      if (!text) return;
+
+      const floater = document.createElement('div');
+      floater.className = 'floating-wish font-amiri text-xl sm:text-3xl font-bold gold-text px-6 py-2 rounded-full bg-midnight/70 backdrop-blur-md border border-gold/40';
+      floater.textContent = `✨ ${text} ✨`;
+      floater.style.left = '50%';
+      floater.style.top = '75%';
+      document.body.appendChild(floater);
+
+      wishInput.value = '';
+      wishFeedback.classList.remove('hidden');
+
+      launchFireworkBurst(window.innerWidth * 0.3, window.innerHeight * 0.25);
+      launchFireworkBurst(window.innerWidth * 0.7, window.innerHeight * 0.28);
+
+      setTimeout(() => floater.remove(), 4300);
+    });
+
+    // ==========================================
+    // 4. Sky Canvas (Stars, Sparkles & Fireworks)
+    // ==========================================
+    const canvas = document.getElementById('sky-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const stars = Array.from({ length: 120 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.6 + 0.4,
+      alpha: Math.random(),
+      speed: Math.random() * 0.015 + 0.005,
+    }));
+
+    const sparkles = Array.from({ length: 28 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2 + 0.8,
+      vy: Math.random() * 0.55 + 0.2,
+      vx: (Math.random() - 0.5) * 0.3,
+      color: Math.random() > 0.4 ? '#f5c97a' : '#e8a598',
+      alpha: Math.random() * 0.7 + 0.2,
+    }));
+
+    const particles = [];
+    const fireworkColors = ['#f5c97a', '#ffe8b8', '#e8a598', '#ff6fa3', '#5eead4', '#c084fc'];
+
+    function launchFireworkBurst(x, y) {
+      const count = 48;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
+        const speed = Math.random() * 4.5 + 1.5;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.015 + 0.012,
+          r: Math.random() * 2.4 + 1.2,
+          color: fireworkColors[Math.floor(Math.random() * fireworkColors.length)],
+        });
+      }
+    }
+
+    document.getElementById('fireworks-btn').addEventListener('click', () => {
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          launchFireworkBurst(width * (0.18 + Math.random() * 0.64), height * (0.15 + Math.random() * 0.45));
+        }, i * 240);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, textarea, input, .envelope-container, .flip-card')) return;
+      launchFireworkBurst(e.clientX, e.clientY);
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const s of stars) {
+        s.alpha += s.speed;
+        if (s.alpha >= 1 || s.alpha <= 0.15) s.speed = -s.speed;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 240, 210, ${s.alpha})`;
+        ctx.fill();
+      }
+
+      for (const sp of sparkles) {
+        sp.y += sp.vy;
+        sp.x += sp.vx;
+        if (sp.y > height) {
+          sp.y = -5;
+          sp.x = Math.random() * width;
+        }
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fillStyle = sp.color;
+        ctx.globalAlpha = sp.alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.onload = function () {
+      animate();
+      setTimeout(() => launchFireworkBurst(width * 0.25, height * 0.28), 600);
+      setTimeout(() => launchFireworkBurst(width * 0.75, height * 0.25), 1100);
+    };
+  </script>
+</body>
+</html>
